@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope & Healing | Cancer Awareness & Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --accent-color: #ea4335;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --text-color: #333;
+            --text-light: #666;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.85), rgba(52, 168, 83, 0.8)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(234, 67, 53, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #d23c2e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(234, 67, 53, 0.5);
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            padding: 30px 20px;
+            border-radius: 10px;
+            background-color: var(--light-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Quotes Section */
+        .quotes {
+            background-color: #f0f7ff;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+        }
+
+        .quotes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .quote-card {
+            text-align: center;
+            display: none;
+        }
+
+        .quote-card.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .quote-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .quote-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .quote-btn:hover {
+            background-color: #0d62d9;
+        }
+
+        /* Resources Section */
+        .resources {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .resources-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .resource-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .resource-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .resource-content {
+            padding: 25px;
+        }
+
+        .resource-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 80px 0;
+            background-color: #f0f7ff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #0d62d9;
+        }
+
+        .contact-info {
+            padding: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            background-color: rgba(26, 115, 232, 0.1);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-about {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-links h3, .footer-newsletter h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .newsletter-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form validation styles */
+        .form-input.error {
+            border-color: var(--accent-color);
+        }
+
+        .error-message {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-heartbeat"></i> Hope & Healing
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#quotes">Inspiration</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Together in the Fight Against Cancer</h1>
+            <p class="animate__animated animate__fadeInUp">We provide support, resources, and hope for patients, survivors, and their families. Join our community to find strength, information, and compassionate care on your journey.</p>
+            <a href="#contact" class="cta-button animate__animated animate__pulse animate__delay-1s">Get Support Now</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="about">
+        <div class="container">
+            <h2>Our Impact in Numbers</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="stat1">0</div>
+                    <div class="stat-text">People Supported Annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="stat-number" id="stat2">0</div>
+                    <div class="stat-text">Support Groups Nationwide</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-medical"></i>
+                    </div>
+                    <div class="stat-number" id="stat3">0</div>
+                    <div class="stat-text">Educational Resources</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="stat-number" id="stat4">0</div>
+                    <div class="stat-text">Medical Partners</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-Time Quotes Section -->
+    <section class="quotes" id="quotes">
+        <div class="container">
+            <h2 class="section-title">Words of Hope & Inspiration</h2>
+            <div class="quotes-container">
+                <div class="quote-card active" id="quote1">
+                    <p class="quote-text">"You have to fight through some bad days to earn the best days of your life."</p>
+                    <p class="quote-author">- Anonymous Cancer Survivor</p>
+                </div>
+                <div class="quote-card" id="quote2">
+                    <p class="quote-text">"Hope is being able to see that there is light despite all of the darkness."</p>
+                    <p class="quote-author">- Desmond Tutu</p>
+                </div>
+                <div class="quote-card" id="quote3">
+                    <p class="quote-text">"Cancer is a word, not a sentence. With early detection and treatment, survival rates are increasing."</p>
+                    <p class="quote-author">- John Diamond</p>
+                </div>
+                <div class="quote-controls">
+                    <button class="quote-btn" id="prevQuote"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <button class="quote-btn" id="nextQuote">Next <i class="fas fa-chevron-right"></i></button>
+                    <button class="quote-btn" id="refreshQuotes"><i class="fas fa-sync-alt"></i> New Quotes</button>
+                </div>
+                <div id="apiQuoteContainer" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; display: none;">
+                    <h3 style="text-align: center; margin-bottom: 15px; color: var(--primary-color);">Live Inspiration from API</h3>
+                    <div id="apiQuote">
+                        <p class="quote-text" id="apiQuoteText">Loading inspirational quote...</p>
+                        <p class="quote-author" id="apiQuoteAuthor"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <h2 class="section-title">Helpful Resources</h2>
+            <div class="resources-container">
+                <div class="resource-card">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Support Group" class="resource-img">
+                    <div class="resource-content">
+                        <h3 class="resource-title">Support Groups</h3>
+                        <p>Connect with others who understand your journey. Our support groups meet both in-person and virtually.</p>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Educational Materials" class="resource-img">
+                    <div class="resource-content">
+                        <h3 class="resource-title">Educational Materials</h3>
+                        <p>Access reliable information about different cancer types, treatments, and managing side effects.</p>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.Xrooj5h2k3echSIdSj41AQHaD4?cb=ucfimg2&ucfimg=1&w=1200&h=630&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Counseling Services" class="resource-img">
+                    <div class="resource-content">
+                        <h3 class="resource-title">Counseling Services</h3>
+                        <p>Professional mental health support for patients and families navigating the emotional challenges of cancer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                            <div class="error-message" id="nameError">Please enter your name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                            <div class="error-message" id="emailError">Please enter a valid email address</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Message *</label>
+                            <textarea id="message" class="form-input" placeholder="How can we help you?" required></textarea>
+                            <div class="error-message" id="messageError">Please enter your message</div>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>123 Hope Street, Suite 456<br>Healing City, HC 78910</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Contact Number</h3>
+                            <p>1-800-HOPE-NOW (1-800-467-3669)<br>Mon-Fri: 9AM-6PM EST</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email Address</h3>
+                            <p>support@hopeandhealing.org<br>info@hopeandhealing.org</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">Hope & Healing</div>
+                    <p>We are a non-profit organization dedicated to providing support, resources, and hope to those affected by cancer. Our mission is to ensure no one faces cancer alone.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#quotes">Inspiration</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest resources and support information.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Hope & Healing Cancer Awareness & Support. All rights reserved. | Made with <i class="fas fa-heart" style="color: #ea4335;"></i> for those fighting cancer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Animated counter for stats
+        function animateCounter(elementId, finalValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const increment = finalValue / (duration / 16); // 60fps
+            let currentValue = startValue;
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    element.textContent = finalValue.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentValue).toLocaleString();
+                }
+            }, 16);
+        }
+        
+        // Initialize counters when stats section is in view
+        const statsSection = document.querySelector('.stats');
+        let countersAnimated = false;
+        
+        function checkCountersInView() {
+            const rect = statsSection.getBoundingClientRect();
+            if (rect.top <= window.innerHeight && rect.bottom >= 0 && !countersAnimated) {
+                animateCounter('stat1', 12500);
+                animateCounter('stat2', 240);
+                animateCounter('stat3', 850);
+                animateCounter('stat4', 75);
+                countersAnimated = true;
+            }
+        }
+        
+        // Quote carousel
+        let currentQuoteIndex = 0;
+        const quotes = document.querySelectorAll('.quote-card');
+        const totalQuotes = quotes.length;
+        
+        document.getElementById('nextQuote').addEventListener('click', () => {
+            quotes[currentQuoteIndex].classList.remove('active');
+            currentQuoteIndex = (currentQuoteIndex + 1) % totalQuotes;
+            quotes[currentQuoteIndex].classList.add('active');
+        });
+        
+        document.getElementById('prevQuote').addEventListener('click', () => {
+            quotes[currentQuoteIndex].classList.remove('active');
+            currentQuoteIndex = (currentQuoteIndex - 1 + totalQuotes) % totalQuotes;
+            quotes[currentQuoteIndex].classList.add('active');
+        });
+        
+        // Auto-rotate quotes every 8 seconds
+        setInterval(() => {
+            quotes[currentQuoteIndex].classList.remove('active');
+            currentQuoteIndex = (currentQuoteIndex + 1) % totalQuotes;
+            quotes[currentQuoteIndex].classList.add('active');
+        }, 8000);
+        
+        // Fetch real-time quotes from API
+        async function fetchQuoteFromAPI() {
+            const apiQuoteContainer = document.getElementById('apiQuoteContainer');
+            const apiQuoteText = document.getElementById('apiQuoteText');
+            const apiQuoteAuthor = document.getElementById('apiQuoteAuthor');
+            const refreshBtn = document.getElementById('refreshQuotes');
+            
+            // Show loading state
+            apiQuoteText.textContent = "Loading inspirational quote...";
+            apiQuoteAuthor.textContent = "";
+            refreshBtn.innerHTML = '<span class="loading"></span> Loading';
+            
+            try {
+                // Try multiple free quote APIs (some may fail)
+                const apis = [
+                    'https://api.quotable.io/random',
+                    'https://type.fit/api/quotes'
+                ];
+                
+                let quoteData;
+                
+                // Try first API
+                try {
+                    const response = await fetch(apis[0]);
+                    if (!response.ok) throw new Error('API 1 failed');
+                    quoteData = await response.json();
+                    apiQuoteText.textContent = `"${quoteData.content}"`;
+                    apiQuoteAuthor.textContent = `- ${quoteData.author || 'Unknown'}`;
+                } catch (error) {
+                    // Try second API if first fails
+                    const response = await fetch(apis[1]);
+                    const quotes = await response.json();
+                    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+                    apiQuoteText.textContent = `"${randomQuote.text}"`;
+                    apiQuoteAuthor.textContent = `- ${randomQuote.author || 'Unknown'}`;
+                }
+                
+                // Show the API quote container
+                apiQuoteContainer.style.display = 'block';
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> New Quotes';
+            } catch (error) {
+                // Fallback to local quotes if API fails
+                apiQuoteText.textContent = '"The human spirit is stronger than anything that can happen to it."';
+                apiQuoteAuthor.textContent = '- C.C. Scott';
+                apiQuoteContainer.style.display = 'block';
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> New Quotes';
+                console.log("Using fallback quotes due to API error:", error);
+            }
+        }
+        
+        // Load API quote on page load
+        window.addEventListener('load', fetchQuoteFromAPI);
+        
+        // Refresh quotes button
+        document.getElementById('refreshQuotes').addEventListener('click', fetchQuoteFromAPI);
+        
+        // Form validation and submission
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset previous errors
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.style.display = 'none';
+            });
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error');
+            });
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            let isValid = true;
+            
+            // Validate name
+            if (name === '') {
+                document.getElementById('nameError').style.display = 'block';
+                document.getElementById('name').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '' || !emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate message
+            if (message === '') {
+                document.getElementById('messageError').style.display = 'block';
+                document.getElementById('message').classList.add('error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading state
+                submitBtn.innerHTML = '<span class="loading"></span> Sending...';
+                submitBtn.disabled = true;
+                
+                // Simulate form submission (no actual backend)
+                setTimeout(() => {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    submitBtn.innerHTML = 'Send Message';
+                    submitBtn.disabled = false;
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Check for counters on scroll
+        window.addEventListener('scroll', checkCountersInView);
+        
+        // Initialize counters on page load if already in view
+        window.addEventListener('load', checkCountersInView);
+        
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate
+        document.querySelectorAll('.stat-item, .resource-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Newsletter subscription
+        document.querySelector('.newsletter-btn').addEventListener('click', function() {
+            const emailInput = document.querySelector('.newsletter-input');
+            const email = emailInput.value.trim();
+            
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.backgroundColor = '#34a853';
+                emailInput.value = 'Thank you for subscribing!';
+                emailInput.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                    this.style.backgroundColor = '';
+                    emailInput.value = '';
+                    emailInput.disabled = false;
+                }, 3000);
+            } else {
+                emailInput.style.border = '2px solid var(--accent-color)';
+                setTimeout(() => {
+                    emailInput.style.border = '';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
